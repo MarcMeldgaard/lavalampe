@@ -41,7 +41,6 @@ body[data-step="0"] .progress,body[data-step="done"] .progress{opacity:0}
 .screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(36px + env(safe-area-inset-top)) 22px calc(var(--bar) + 20px);
   opacity:0;transform:translateX(40px);pointer-events:none;visibility:hidden;transition:opacity .55s var(--ease),transform .55s var(--ease),visibility 0s .55s;display:flex;flex-direction:column}
 .screen.is-on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .55s var(--ease),transform .55s var(--ease),visibility 0s}
-.screen:not(.is-on) .blob{animation-play-state:paused}
 .screen.is-past{transform:translateX(-40px)}
 .inner{width:100%;max-width:1080px;margin:auto;display:flex;flex-direction:column;gap:18px}
 .eyebrow{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
@@ -83,7 +82,7 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
 .gift .bow i:last-child{left:2px;transform:rotate(20deg)}
 .gift .bow b{position:absolute;left:-10px;top:18px;width:20px;height:16px;border-radius:6px;background:#fbf3ea;transition:opacity .4s}
 .gift .peekwrap{position:absolute;left:0;right:0;bottom:4px;height:400px;overflow:hidden;pointer-events:none}
-.gift .peek{position:absolute;left:50%;bottom:0;width:80px;height:175px;margin-left:-40px;transform:translateY(80px);transition:transform 1.3s var(--ease) .25s}
+.gift .peek{position:absolute;left:50%;bottom:0;width:80px;height:175px;margin-left:-40px;object-fit:contain;transform:translateY(80px);transition:transform 1.3s var(--ease) .25s}
 .gift .burst{position:absolute;left:50%;top:70px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(#fff6d8,rgba(247,148,29,.6) 40%,transparent 70%);transform:scale(0);opacity:0;transition:transform 1.4s var(--ease) .3s,opacity 1.4s .3s}
 @keyframes wiggle{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}94%{transform:rotate(-2deg)}}
 .gift.untied{animation:none}
@@ -93,20 +92,18 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
 .gift.untied .lid .rib{transform:translateX(-120px) rotate(-30deg);opacity:0}
 .gift.untied .box .rib{transform:translateY(140px);opacity:0}
 .gift.open .lid{transform:translate(-40px,-200px) rotate(-38deg);opacity:0}
-.gift.open .peek{transform:translateY(-30px)}
+.gift.open .peek{transform:translateY(-70px)}
 .gift.open .burst{transform:scale(10);opacity:.85}
 .s-gift .hint{font-size:14px;color:var(--muted)}
 
-/* lamp */
-.lamp{width:100%;height:100%;overflow:visible}
-.blob{transform-box:fill-box;transform-origin:center;animation:rise var(--d) ease-in-out var(--w) infinite alternate}
-@keyframes rise{0%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-70px) scale(.9,1.15)}100%{transform:translateY(-150px) scale(1.05,.9)}}
-.stage{position:relative;height:min(46dvh,420px);display:flex;justify-content:center}
-.stage svg{width:auto;height:100%}
-.stage .halo,.mini .halo{transition:fill .6s}
+/* lamp photos */
+.stage,.mini{position:relative;overflow:hidden;aspect-ratio:1;background:rgba(251,243,234,.06)}
+.stage{width:min(100%,44dvh);margin:0 auto;border-radius:24px;flex:none}
+.stage img,.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.stage img.in,.mini img.in{opacity:1}
 
 .s-reveal .inner{align-items:center;text-align:center}
-.s-reveal .stage{height:min(42dvh,440px);transform:scale(.6) translateY(40px);opacity:0;transition:transform 1.2s var(--ease) .1s,opacity 1s .1s}
+.s-reveal .stage{transform:scale(.6) translateY(40px);opacity:0;transition:transform 1.2s var(--ease) .1s,opacity 1s .1s}
 .s-reveal.is-on .stage{transform:none;opacity:1}
 .s-reveal p{margin:0 auto}
 
@@ -121,16 +118,15 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
 .s-story .inner{margin-top:0}
 
 /* configurator */
+.config .stage{width:min(100%,36dvh)}
 .config{display:grid;gap:12px}
-.config .stage{height:min(38dvh,420px)}
 .pick{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .pick b{font:400 30px/1.1 var(--serif)}
 .pick .link{flex:none}
 .chips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -22px;padding:8px 22px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;scroll-snap-align:center;width:78px;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.chip .dot{width:60px;height:60px;border-radius:50%;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:transform .25s var(--ease),box-shadow .25s}
-.chip .dot i{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-6px 0 0 -12px;border-radius:50%}
+.chip .dot{width:64px;height:64px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:transform .25s var(--ease),box-shadow .25s}
 .chip span:last-child{font-size:12.5px;line-height:1.2;text-align:center;color:var(--muted)}
 .chip[aria-pressed="true"] .dot{transform:scale(1.08);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
 .chip[aria-pressed="true"] span:last-child{color:var(--ink)}
@@ -140,7 +136,7 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
 /* summary */
 .sum{display:grid;gap:18px}
 .sum-head{display:flex;gap:16px;align-items:center}
-.sum-head .mini{width:84px;height:180px;flex:none}
+.sum-head .mini{width:132px;border-radius:18px;flex:none}
 .sum-head b{display:block;font:400 28px/1.1 var(--serif)}
 .sum-head small{color:var(--muted);font-size:15px}
 .field{display:grid;gap:8px}
@@ -148,19 +144,9 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
 .field input,.field textarea{width:100%;font:400 17px/1.45 var(--sans);color:var(--ink);background:rgba(251,243,234,.06);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .field input::placeholder,.field textarea::placeholder{color:rgba(251,243,234,.38)}
 .field textarea{min-height:120px;resize:vertical}
-.wish{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.wish:empty{display:none}
-.wish li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.wish .dot{width:30px;height:30px;border-radius:50%;flex:none;position:relative}
-.wish .dot i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-3px 0 0 -6px;border-radius:50%}
-.wish div{flex:1;font-size:15px}
-.wish small{display:block;color:var(--muted)}
-.wish button{border:0;background:none;color:var(--muted);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:22px}
-.wish-title{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
 
 /* done */
 .s-done .inner{align-items:center;text-align:center}
-.s-done .stage{height:min(40dvh,380px)}
 .s-done p{margin:0 auto}
 .copybox{width:100%;max-width:520px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
 .copybox pre{white-space:pre-wrap;margin:0;font:400 14px/1.6 var(--sans)}
@@ -178,7 +164,7 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
   .story figure{margin:0}
   .story img{height:min(68dvh,640px);border-radius:28px}
   .config{grid-template-columns:1fr 1fr;align-items:center;gap:16px 56px}
-  .config .stage{grid-row:1/6;grid-column:1;height:min(70dvh,620px)}
+  .config .stage{grid-row:1/6;grid-column:1;width:min(100%,70dvh)}
   .config > :not(.stage){grid-column:2}
   .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:8px 0}
   .sum{grid-template-columns:1fr 1fr;gap:20px 48px;align-items:start}
@@ -186,7 +172,7 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
   .bar{background:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .blob,.gift{animation:none}
+  .gift{animation:none}
   .screen,.s-reveal .stage,.gift .lid,.gift .burst,.gift .peek,.gift .rib,.gift .bow i{transition:opacity .2s}
   .screen,.screen.is-past{transform:none}
   .bubbles{display:none}
@@ -205,7 +191,7 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
       <p class="lead">Den er bare ikke helt færdig endnu. Det er nemlig dig, der skal bygge den.</p>
       <button class="gift" id="gift" type="button" tabindex="-1" aria-hidden="true">
         <span class="burst"></span>
-        <span class="peekwrap"><span class="peek" data-lamp="gift"></span></span>
+        <span class="peekwrap"><img class="peek" src="assets/lamper/gave.webp" alt="" width="189" height="600"></span>
         <span class="box"><span class="rib"></span></span>
         <span class="lid"><span class="rib"></span><span class="bow"><i></i><b></b><i></i></span></span>
       </button>
@@ -249,7 +235,7 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
         <h2 id="h4" tabindex="-1">Og så det vigtigste: <em>lyset</em></h2>
         <p class="lead">En 42 W GU10-halogen på 2700 K skinner op gennem den farvede væske. Så den farve, du vælger, bliver farven på hele rummet. Men det ved du jo alt om.</p>
         <ul class="facts"><li>43 cm høj</li><li>14 cm bred</li><li>2,95 kg</li><li>GU10 · 2700 K</li></ul>
-        <p class="credit">Fotos: <a href="credits.html">Wikimedia Commons</a></p>
+        <p class="credit"><a href="credits.html">Om billederne</a></p>
       </div>
     </div>
   </section>
@@ -270,7 +256,7 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
       <h2 id="h6" tabindex="-1">Så <em>glas og lava</em></h2>
       <div class="pick"><b id="comboName" aria-live="polite"></b><button class="link" type="button" data-random="c">Overrask mig</button></div>
       <div class="chips" id="combos" role="group" aria-label="Glas og lava"></div>
-      <p class="note">Væsken og lavaen hører sammen, så du vælger et par. Der er elleve at lege med.</p>
+      <p class="note">Væsken og lavaen hører sammen, så du vælger et par. Der er ti at lege med.</p>
     </div>
   </section>
 
@@ -313,20 +299,19 @@ body[data-step="0"] .bar,body[data-step="done"] .bar{opacity:0;transform:transla
 <script>
 {
 const BASES=[
- {n:"Sort Vinyl",c:["#3a3a41","#a3a3ad","#2c2c31","#6c6c75"],g:1,u:"https://mathmos.dk/produkt/astro-vinyl-lavalampe/"},
- {n:"Guld Vinyl",c:["#7a5a1c","#f3d27a","#a9822e","#e0b85a"],g:1,u:"https://mathmos.dk/produkt/astro-guld-vinyl-lavalampe/"},
- {n:"Platinum Vinyl",c:["#8d9096","#f2f3f5","#a8abb1","#d9dbdf"],g:1,u:"https://mathmos.dk/produkt/astro-platinum-vinyl-lavalampe/"},
- {n:"Guld",c:["#8a6420","#fbe39a","#b98f35","#eccb6e"],g:0,u:"https://mathmos.dk/produkt/astro-den-originale-lavalampe-guld/"},
- {n:"Sølv",c:["#7e8287","#fbfcfd","#a5a9ae","#e2e4e7"],g:0,u:"https://mathmos.dk/produkt/astro-den-originale-lavalampe-solv/"},
- {n:"Kobber",c:["#6e3317","#f0a77a","#a3532b","#d9875a"],g:0,u:"https://mathmos.dk/produkt/astro-lavalampe-kobber/"},
- {n:"Mat sort",c:["#26262a","#5c5c62","#222225","#434348"],g:0,u:"https://mathmos.dk/produkt/astro-lavalampe-sort/"}
+ {n:"Sort Vinyl",s:"sort-vinyl",u:"https://mathmos.dk/produkt/astro-vinyl-lavalampe/"},
+ {n:"Guld Vinyl",s:"guld-vinyl",u:"https://mathmos.dk/produkt/astro-guld-vinyl-lavalampe/"},
+ {n:"Platinum Vinyl",s:"platinum-vinyl",u:"https://mathmos.dk/produkt/astro-platinum-vinyl-lavalampe/"},
+ {n:"Guld",s:"guld",u:"https://mathmos.dk/produkt/astro-den-originale-lavalampe-guld/"},
+ {n:"Sølv",s:"soelv",u:"https://mathmos.dk/produkt/astro-den-originale-lavalampe-solv/"},
+ {n:"Kobber",s:"kobber",u:"https://mathmos.dk/produkt/astro-lavalampe-kobber/"},
+ {n:"Mat sort",s:"mat-sort",u:"https://mathmos.dk/produkt/astro-lavalampe-sort/"}
 ];
-const CLEAR="rgba(255,248,235,.10)";
 const COMBOS=[
- {n:"Klar med grøn lava",l:CLEAR,v:"#3fbf3a"},{n:"Klar med gul lava",l:CLEAR,v:"#f7c600"},{n:"Klar med mørk lilla lava",l:CLEAR,v:"#4a1466"},
- {n:"Pink med pink lava",l:"#ff5fa2",v:"#d4127a"},{n:"Pink med gul lava",l:"#ff5fa2",v:"#ffd21f"},
- {n:"Violet med rød lava",l:"#5b23b0",v:"#ef2b1d"},{n:"Violet med orange lava",l:"#5b23b0",v:"#ff7a12"},{n:"Violet med turkis lava",l:"#5b23b0",v:"#27dccb"},
- {n:"Blå med grøn lava",l:"#1c63d6",v:"#55d23e"},{n:"Blå med pink lava",l:"#1c63d6",v:"#ff4fa6"},{n:"Gul med orange lava",l:"#ffd21a",v:"#ff5a00"}
+ {n:"Klar med gul lava",s:"klar-med-gul",l:"#f7c600",v:"#fff0a0"},{n:"Klar med mørk lilla lava",s:"klar-med-mork-lilla",l:"#7a3b8f",v:"#4a1466"},
+ {n:"Pink med pink lava",s:"pink-med-pink",l:"#d21fc0",v:"#f0127a"},{n:"Pink med gul lava",s:"pink-med-gul",l:"#ec1280",v:"#ff9a10"},
+ {n:"Violet med rød lava",s:"violet-med-rod",l:"#8a12c8",v:"#f0203a"},{n:"Violet med orange lava",s:"violet-med-orange",l:"#a428c8",v:"#ff7a12"},{n:"Violet med turkis lava",s:"violet-med-turkis",l:"#6a35f0",v:"#1590f0"},
+ {n:"Blå med grøn lava",s:"bla-med-gron",l:"#1290c0",v:"#2fbf3a"},{n:"Blå med pink lava",s:"bla-med-pink",l:"#18a8f0",v:"#d02fb0"},{n:"Gul med orange lava",s:"gul-med-orange",l:"#e0c810",v:"#ff9a10"}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -335,61 +320,33 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 const setGlow=c=>document.documentElement.style.setProperty("--glow",c);
 
-const lampSVG=p=>`<svg class="lamp" viewBox="0 0 200 460" role="img" aria-label="Lampen">
-<defs>
-<clipPath id="${p}b"><path d="M68,290 C54,262 54,232 60,212 L81,112 L119,112 L140,212 C146,232 146,262 132,290 Z"/></clipPath>
-<linearGradient id="${p}m" x1="0" x2="1"><stop class="m1" offset="0"/><stop class="m2" offset=".35"/><stop class="m3" offset=".6"/><stop class="m4" offset="1"/></linearGradient>
-<pattern id="${p}g" width="4" height="2.2" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="rgba(0,0,0,.28)"/></pattern>
-<radialGradient id="${p}u" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
-<linearGradient id="${p}s" x1="0" x2="1"><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<filter id="${p}goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>
-<filter id="${p}f" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="14"/></filter>
-</defs>
-<ellipse cx="100" cy="446" rx="96" ry="10" fill="#000" opacity=".5" filter="url(#${p}f)"/>
-<ellipse class="halo" cx="100" cy="210" rx="60" ry="90" opacity=".6" filter="url(#${p}f)"/>
-<g clip-path="url(#${p}b)">
-<rect class="liquid" x="40" y="100" width="120" height="200"/><rect x="40" y="100" width="120" height="200" fill="url(#${p}u)"/>
-<g class="lava" filter="url(#${p}goo)">
-<ellipse cx="100" cy="292" rx="44" ry="16"/>
-<ellipse class="blob" style="--d:11s;--w:-2s" cx="88" cy="270" rx="15" ry="18"/><ellipse class="blob" style="--d:14s;--w:-7s" cx="112" cy="268" rx="12" ry="15"/>
-<ellipse class="blob" style="--d:9s;--w:-4s" cx="100" cy="250" rx="10" ry="13"/><ellipse class="blob" style="--d:16s;--w:-11s" cx="94" cy="230" rx="9" ry="12"/>
-<ellipse class="blob" style="--d:12s;--w:-1s" cx="108" cy="215" rx="7" ry="10"/><ellipse cx="100" cy="114" rx="20" ry="6"/>
-</g>
-<rect x="40" y="100" width="120" height="200" fill="url(#${p}s)"/>
-</g>
-<path d="M68,290 C54,262 54,232 60,212 L81,112 L119,112 L140,212 C146,232 146,262 132,290 Z" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>
-<g><path d="M79,113 L121,113 L110,62 L90,62 Z" fill="url(#${p}m)"/><path class="gr" d="M79,113 L121,113 L110,62 L90,62 Z" fill="url(#${p}g)"/><rect x="90" y="58" width="20" height="5" rx="2" fill="url(#${p}m)"/></g>
-<g><path d="M66,289 L134,289 L172,436 L28,436 Z" fill="url(#${p}m)"/><path class="gr" d="M66,289 L134,289 L172,436 L28,436 Z" fill="url(#${p}g)"/><rect x="24" y="434" width="152" height="8" rx="3" fill="url(#${p}m)"/><rect x="64" y="286" width="72" height="6" rx="2" fill="url(#${p}m)"/></g>
-</svg>`;
-document.querySelectorAll("[data-lamp]").forEach(el=>el.innerHTML=lampSVG("l"+el.dataset.lamp));
-function paintLamp(root,b,c){
- const B=BASES[b],C=COMBOS[c];
- root.querySelectorAll(".m1,.m2,.m3,.m4").forEach(s=>s.setAttribute("stop-color",B.c[+s.getAttribute("class").slice(1)-1]));
- root.querySelectorAll(".gr").forEach(g=>g.style.display=B.g?"":"none");
- root.querySelectorAll(".liquid").forEach(x=>x.setAttribute("fill",C.l));
- root.querySelectorAll(".lava").forEach(x=>x.setAttribute("fill",C.v));
- root.querySelectorAll(".halo").forEach(x=>x.setAttribute("fill",C.l===CLEAR?C.v:C.l));
- root.querySelectorAll("svg").forEach(s=>s.setAttribute("aria-label","Astro "+B.n+", "+C.n.toLowerCase()));
+const photo=(b,c)=>`assets/lamper/${BASES[b].s}-${COMBOS[c].s}.webp`;
+const preload=src=>{const i=new Image();i.src=src;return i};
+/* loads the photo first, then fades it in over the old one */
+function paintLamp(el,b,c){
+ const src=photo(b,c);if(el.dataset.src===src)return;el.dataset.src=src;
+ const im=preload(src);im.alt="Astro "+BASES[b].n+", "+COMBOS[c].n.toLowerCase();
+ im.onload=()=>{if(el.dataset.src!==src)return;const old=[...el.children];el.append(im);im.offsetWidth;im.classList.add("in");setTimeout(()=>old.forEach(o=>o.remove()),500)};
+ im.onerror=()=>{if(el.dataset.src===src)delete el.dataset.src};
 }
-const glowOf=c=>COMBOS[c].l===CLEAR?COMBOS[c].v:COMBOS[c].l;
-const dotBg=c=>c.l===CLEAR?"#e9e2d8":c.l;
+const glowOf=c=>COMBOS[c].l;
 
-let sel=store.get("gl-sel",{b:5,c:7});
+let sel=store.get("gl-foto",{b:5,c:6});
 $("notes").value=store.get("gl-notes","");
 $("nick").value=store.get("gl-nick","");
 
-$("bases").innerHTML=BASES.map((b,i)=>`<button class="chip" type="button" data-b="${i}" aria-pressed="false"><span class="dot" style="background:linear-gradient(135deg,${b.c[0]},${b.c[1]} 45%,${b.c[2]} 70%,${b.c[3]})"></span><span>${b.n}</span></button>`).join("");
-$("combos").innerHTML=COMBOS.map((c,i)=>`<button class="chip" type="button" data-c="${i}" aria-pressed="false"><span class="dot" style="background:${dotBg(c)}"><i style="background:${c.v}"></i></span><span>${c.n.replace(" med ","<br>med ")}</span></button>`).join("");
+$("bases").innerHTML=BASES.map((b,i)=>`<button class="chip" type="button" data-b="${i}" aria-pressed="false"><span class="dot" style="background-image:url(assets/lamper/fod-${b.s}.webp)"></span><span>${b.n}</span></button>`).join("");
+$("combos").innerHTML=COMBOS.map((c,i)=>`<button class="chip" type="button" data-c="${i}" aria-pressed="false"><span class="dot" style="background-image:url(assets/lamper/glas-${c.s}.webp)"></span><span>${c.n.replace(" med ","<br>med ")}</span></button>`).join("");
 
 let cur=-1,revealTimer=null;
 function paint(){
- document.querySelectorAll('[data-lamp]:not([data-lamp="reveal"]):not([data-lamp="gift"])').forEach(el=>paintLamp(el,sel.b,sel.c));
+ document.querySelectorAll('[data-lamp]:not([data-lamp="reveal"])').forEach(el=>paintLamp(el,sel.b,sel.c));
  $("baseName").textContent=BASES[sel.b].n;$("comboName").textContent=COMBOS[sel.c].n;
  $("sumBase").textContent="Astro "+BASES[sel.b].n;$("sumCombo").textContent=COMBOS[sel.c].n;
  document.querySelectorAll("[data-b]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.b===sel.b));
  document.querySelectorAll("[data-c]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.c===sel.c));
  if(cur>=5||cur==="done")setGlow(glowOf(sel.c));
- store.set("gl-sel",sel);
+ store.set("gl-foto",sel);
 }
 function centre(list,attr,i){const el=list.querySelector(`[${attr}="${i}"]`);if(el&&list.scrollWidth>list.clientWidth)list.scrollTo({left:el.offsetLeft-list.clientWidth/2+el.clientWidth/2,behavior:reduce?"auto":"smooth"})}
 $("bases").addEventListener("click",e=>{const t=e.target.closest("[data-b]");if(t){sel.b=+t.dataset.b;buzz();paint();centre($("bases"),"data-b",sel.b)}});
@@ -407,6 +364,9 @@ const keyOf=s=>isNaN(+s.dataset.step)?s.dataset.step:+s.dataset.step;
 const byStep=k=>screens.find(s=>keyOf(s)===k);
 $("progress").innerHTML=ORDER.slice(1).map(()=>"<i></i>").join("");
 const STORY_GLOW={2:"#f08a3a",3:"#ff6a1a",4:"#ef2b1d"};
+let nextLamp;
+function pickNext(){let n;do{n=[Math.floor(Math.random()*BASES.length),Math.floor(Math.random()*COMBOS.length)]}while(nextLamp&&(n[0]===nextLamp[0]||n[1]===nextLamp[1]));nextLamp=n;preload(photo(...n))}
+pickNext();
 function go(k,focus=true){
  const nextIdx=ORDER.indexOf(k);
  screens.forEach(s=>{const sk=keyOf(s),on=sk===k,i=ORDER.indexOf(sk);s.classList.toggle("is-on",on);s.inert=!on;
@@ -417,10 +377,12 @@ function go(k,focus=true){
  $("next").textContent=sc.dataset.next||"Videre";
  $("back").hidden=!(nextIdx>1);
  clearInterval(revealTimer);
- if(k===1){const tick=()=>{const c=Math.floor(Math.random()*COMBOS.length);paintLamp(byStep(1),Math.floor(Math.random()*BASES.length),c);setGlow(glowOf(c))};tick();if(!reduce)revealTimer=setInterval(tick,2600)}
+ if(k===1){const tick=()=>{const[b,c]=nextLamp;paintLamp(byStep(1).querySelector(".stage"),b,c);setGlow(glowOf(c));pickNext()};tick();if(!reduce)revealTimer=setInterval(tick,2600)}
  else if(k===0)setGlow("#f7941d");
  else if(STORY_GLOW[k])setGlow(STORY_GLOW[k]);
  else setGlow(glowOf(sel.c));
+ if(k===4||k===5)BASES.forEach((_,b)=>preload(photo(b,sel.c)));
+ if(k===6)COMBOS.forEach((_,c)=>preload(photo(sel.b,c)));
  if(k===5)setTimeout(()=>centre($("bases"),"data-b",sel.b),60);
  if(k===6)setTimeout(()=>centre($("combos"),"data-c",sel.c),60);
  if(typeof k==="number")store.set("gl-step",k);
@@ -443,7 +405,7 @@ function setStage(n){stage=n;const g=$("gift");g.classList.toggle("untied",n>=1)
 function openGift(){if(busy)return;buzz();
  if(stage===0){setStage(1);busy=true;setTimeout(()=>busy=false,reduce?100:600);return}
  busy=true;setStage(2);$("open").disabled=true;$("giftHint").textContent="";
- paintLamp($("gift"),sel.b,sel.c);setGlow(glowOf(sel.c));bubbles();
+ setGlow(glowOf(sel.c));bubbles();
  setTimeout(()=>{go(1);busy=false;$("open").disabled=false;setTimeout(()=>setStage(0),900)},reduce?300:2600)}
 $("gift").addEventListener("click",openGift);$("open").addEventListener("click",openGift);
 
